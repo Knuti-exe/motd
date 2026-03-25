@@ -1,0 +1,78 @@
+#!/bin/bash
+
+RED='\033[0;31m'
+GRN='\033[0;32m'
+NC='\033[0m'
+BLU='\033[0;34m'
+PRP='\033[0;35m'
+YLW='\033[1;33m'
+
+satus_col=$RED
+
+motd_file='/etc/motd/custom'
+mqtt_status=$(systemctl is-active mosquitto)
+
+
+if [ $mqtt_status == 'active' ]; then
+  status_col=$GRN
+else
+  status_col=$RED
+fi
+
+cat $motd_file
+
+printf "\tStatus: $status_col   $mqtt_status $NC"
+
+
+tekst=$(systemctl status mosquitto | grep "CET;")
+
+flag=0
+arr=(${tekst})
+msg=""
+
+for i in "${arr[@]}"
+	do
+
+	if [ $flag -eq 1 ] 
+		then
+		msg="${msg} $i"
+		fi
+
+	if [ $i == "CET;" ]
+		then
+		flag=1
+		fi
+
+	done
+
+
+printf "  | $msg\n"
+
+
+# ================================================
+
+log_file='/etc/mosquitto/loggs'
+
+warnings=$(cat $log_file | grep -c "Warning:")
+errors=$(cat $log_file | grep -c "Error:")
+
+
+if [ $warnings -gt 0 ]; then
+	war_col=$YLW
+else
+	war_col=$GRN
+fi
+
+if [ $errors -gt 0 ]; then
+	err_col=$RED
+else
+	err_col=$GRN
+fi
+
+printf "\tWarnings: $war_col $warnings $NC \n"
+
+printf "\tErrors: $err_col   $errors $NC \n\n"
+
+
+# ================================================
+

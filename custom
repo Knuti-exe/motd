@@ -1,0 +1,14 @@
+
+PACKAGES THAT MIGHT BE USEFULL:
+
+	btop - resource monitor and stats
+
+	mc - midnight-commander, DOS-like file explorer
+
+	nmap - traffic and network interfaces tool
+
+	tree - direcotry tree
+
+	sftp - ssh ftp server. Usage: 'sftp usersftp@192.168.0.100'
+
+|---------->  MQTT  <----------|
